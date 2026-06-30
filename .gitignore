@@ -32,6 +32,12 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# secrets from provisioning
+.aurora-password
+.bedrock-key
+.cron-secret
 
 # vercel
 .vercel

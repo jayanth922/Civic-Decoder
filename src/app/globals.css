@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
+/* ───────────────────────── Broadsheet theme ─────────────────────────
+   "The Civic Decoder" — a personalized civic newspaper. Warm newsprint,
+   ink-black text, hairline rules, an editorial serif for words and a sans
+   for the chrome (kickers, datelines, labels). Restrained category accents. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f7f4ec; /* warm newsprint */
+  --paper-2: #fffdf8; /* card / inset */
+  --ink: #1a1a17; /* near-black ink */
+  --ink-soft: #4a4843;
+  --ink-faint: #6b685f;
+  --rule: #d8d3c6; /* hairline rules */
+  --rule-strong: #bcb6a6;
+  --accent: #8a1c1c; /* masthead red */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Chrome (labels, kickers, datelines, buttons) uses the sans. */
+.sans {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Section kicker / eyebrow */
+.kicker {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Newspaper hairlines */
+.rule {
+  border-color: var(--rule);
+}
+.rule-strong {
+  border-color: var(--rule-strong);
+}
+
+/* Double rule under the masthead */
+.double-rule {
+  border-top: 3px double var(--ink);
+}
+
+/* Drop cap for a lead story deck */
+.dropcap::first-letter {
+  font-size: 3.1rem;
+  line-height: 0.82;
+  float: left;
+  font-weight: 600;
+  padding: 0.1rem 0.6rem 0 0;
+}
+
+/* Footnote-style citation marker for the "Ask the Desk" answer */
+.footnote-ref {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.62em;
+  font-weight: 700;
+  vertical-align: super;
+  line-height: 0;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0 0.05em;
+}
+
+/* Subtle blinking caret while the answer streams */
+.caret::after {
+  content: "▍";
+  margin-left: 1px;
+  animation: blink 1s steps(2, start) infinite;
+  color: var(--ink-faint);
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.35s ease both;
+}
+
+/* Column rules for multi-column story lists */
+.col-rule > * + * {
+  border-top: 1px solid var(--rule);
 }
